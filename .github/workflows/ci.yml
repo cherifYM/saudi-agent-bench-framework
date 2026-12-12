@@ -1,0 +1,27 @@
+name: framework-checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.9', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - name: Reproduce synthetic demonstration
+        run: |
+          python -m sab.cli demo > /tmp/demo-a.json
+          python -m sab.cli demo > /tmp/demo-b.json
+          cmp /tmp/demo-a.json /tmp/demo-b.json
+      - name: Install and run away from checkout
+        run: |
+          python -m pip install .
+          cd /tmp
+          sab-framework demo > /tmp/installed-demo.json
+          cmp /tmp/demo-a.json /tmp/installed-demo.json

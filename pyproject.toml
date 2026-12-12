@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saudi-agent-bench-framework"
+version = "0.1.0"
+description = "Offline procurement agent evaluation with deterministic state scoring and authorization checks"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Saudi Agent Reliability Lab"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/cherifYM/saudi-agent-bench-framework"
+
+[project.scripts]
+sab-framework = "sab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sab*"]
