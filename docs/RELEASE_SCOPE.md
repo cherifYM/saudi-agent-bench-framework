@@ -1,6 +1,6 @@
 # Public release scope
 
-Version 0.1.0 is a clean-history framework extraction, published separately from its
+Version 0.1.1 is a clean-history framework extraction, published separately from its
 private research source. The private repository and research history are preserved.
 
 ## Included
